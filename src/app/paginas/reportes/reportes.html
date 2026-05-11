@@ -1,0 +1,51 @@
+<section class="pagina">
+  <article class="encabezado">
+    <div>
+      <span>Centro documental</span>
+      <h1>Boletas, facturas y reportes del negocio</h1>
+      <p>Seccion visual para comprobantes y analitica exportable, lista para integrarse despues con datos reales.</p>
+    </div>
+    <div class="acciones">
+      <button type="button" (click)="exportarPdf()">
+        <app-icono nombre="reportes" [tamano]="16" />
+        Generar PDF
+      </button>
+      <button type="button" class="principal" (click)="exportarExcel()">
+        <app-icono nombre="descarga" [tamano]="16" />
+        Descargar Excel
+      </button>
+    </div>
+  </article>
+
+  <div class="rejilla">
+    @for (reporte of reportes; track reporte.titulo) {
+      <article class="reporte" [class]="reporte.tono">
+        <span class="chip">Reporte</span>
+        <h3>{{ reporte.titulo }}</h3>
+        <p>{{ reporte.descripcion }}</p>
+        <button type="button" (click)="abrirVista(reporte)">Abrir vista</button>
+      </article>
+    }
+  </div>
+
+  <app-modal
+    [abierto]="modalAbierto()"
+    [titulo]="reporteActivo().titulo"
+    [subtitulo]="'Previsualizacion funcional del reporte seleccionado'"
+    (cerrar)="modalAbierto.set(false)"
+  >
+    <div class="vista-reporte">
+      <div class="encabezado-vista">
+        <span class="chip interno">Analitica</span>
+        <h3>{{ reporteActivo().titulo }}</h3>
+        <p>{{ reporteActivo().descripcion }}</p>
+      </div>
+
+      <div class="metricas-reporte">
+        <article><strong>128</strong><span>Registros procesados</span></article>
+        <article><strong>S/ 4,860</strong><span>Valor asociado</span></article>
+        <article><strong>98%</strong><span>Datos consistentes</span></article>
+      </div>
+    </div>
+  </app-modal>
+</section>

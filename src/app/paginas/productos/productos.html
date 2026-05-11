@@ -1,0 +1,96 @@
+<section class="pagina">
+  <article class="encabezado">
+    <div>
+      <span>Catalogo inteligente</span>
+      <h1>Gestion de productos y stock</h1>
+      <p>Vista pensada para registrar articulos, revisar disponibilidad y detectar reposiciones criticas.</p>
+    </div>
+    <div class="acciones">
+      <button type="button" (click)="importarCatalogo()">
+        <app-icono nombre="descarga" [tamano]="16" />
+        Importar catalogo
+      </button>
+      <button type="button" class="principal" (click)="modalAbierto.set(true)">
+        <app-icono nombre="agregar" [tamano]="16" />
+        Agregar producto
+      </button>
+    </div>
+  </article>
+
+  <div class="tarjetas">
+    <article>
+      <strong>1,284</strong>
+      <span>Productos activos</span>
+    </article>
+    <article>
+      <strong>128</strong>
+      <span>Con QR listo para caja</span>
+    </article>
+    <article>
+      <strong>18</strong>
+      <span>Con stock critico</span>
+    </article>
+  </div>
+
+  <app-tabla-resumen [titulo]="'Listado de productos'" [columnas]="columnas" [filas]="filas()" />
+
+  <app-modal
+    [abierto]="modalAbierto()"
+    [titulo]="'Registrar nuevo producto'"
+    [subtitulo]="'Completa la informacion principal para el catalogo y el control de stock.'"
+    (cerrar)="modalAbierto.set(false)"
+  >
+    <form class="formulario-modal" (ngSubmit)="guardarProducto()">
+      <div class="rejilla-formulario">
+        <label>
+          <span><app-icono nombre="productos" [tamano]="16" /> Nombre del producto</span>
+          <input type="text" name="producto" [(ngModel)]="formulario.producto" placeholder="Ej. Gaseosa Cola 500ml" required />
+        </label>
+
+        <label>
+          <span><app-icono nombre="categorias" [tamano]="16" /> Categoria</span>
+          <select name="categoria" [(ngModel)]="formulario.categoria">
+            <option>Abarrotes</option>
+            <option>Bebidas</option>
+            <option>Lacteos</option>
+            <option>Limpieza</option>
+            <option>Snacks</option>
+          </select>
+        </label>
+
+        <label>
+          <span><app-icono nombre="dinero" [tamano]="16" /> Precio de venta</span>
+          <input type="text" name="precio" [(ngModel)]="formulario.precio" placeholder="S/ 0.00" required />
+        </label>
+
+        <label>
+          <span><app-icono nombre="alerta" [tamano]="16" /> Stock inicial</span>
+          <input type="number" name="stock" [(ngModel)]="formulario.stock" placeholder="0" required />
+        </label>
+
+        <label>
+          <span><app-icono nombre="qr" [tamano]="16" /> Codigo QR / SKU</span>
+          <input type="text" name="codigo" [(ngModel)]="formulario.codigo" placeholder="QR-PRD-00125" required />
+        </label>
+
+        <label>
+          <span><app-icono nombre="proveedores" [tamano]="16" /> Proveedor</span>
+          <input type="text" name="proveedor" [(ngModel)]="formulario.proveedor" placeholder="Distribuidora principal" required />
+        </label>
+      </div>
+
+      <label class="campo-completo">
+        <span>Descripcion comercial</span>
+        <textarea name="descripcion" [(ngModel)]="formulario.descripcion" rows="4" placeholder="Notas para presentacion, marca o promociones."></textarea>
+      </label>
+
+      <div class="acciones-modal">
+        <button type="button" class="secundario" (click)="modalAbierto.set(false)">Cancelar</button>
+        <button type="submit" class="principal">
+          <app-icono nombre="guardar" [tamano]="16" />
+          Guardar producto
+        </button>
+      </div>
+    </form>
+  </app-modal>
+</section>

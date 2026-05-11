@@ -1,0 +1,159 @@
+.pagina {
+  display: grid;
+  gap: 1.2rem;
+}
+
+.encabezado {
+  padding: 1.5rem;
+  border-radius: 30px;
+  background: var(--color-blanco-casase);
+  border: 1px solid rgba(10, 22, 128, 0.08);
+  box-shadow: 0 22px 50px rgba(10, 22, 128, 0.08);
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: end;
+}
+
+.encabezado span {
+  color: var(--color-azul-oceano);
+  font-weight: 700;
+}
+
+.encabezado h1,
+.encabezado p {
+  margin: 0;
+}
+
+.encabezado p {
+  margin-top: 0.7rem;
+}
+
+.encabezado button {
+  border: 0;
+  border-radius: 18px;
+  padding: 0.95rem 1.15rem;
+  background: var(--color-naranja-pastel);
+  color: var(--color-azul-oceano);
+  font: inherit;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.permisos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.permisos article {
+  padding: 1.4rem;
+  border-radius: 30px;
+  box-shadow: 0 22px 50px rgba(10, 22, 128, 0.08);
+}
+
+.permisos .azul {
+  background: linear-gradient(180deg, #1d2b9e, var(--color-azul-oceano));
+  color: var(--color-blanco-casase);
+}
+
+.permisos .cielo {
+  background: linear-gradient(180deg, #b1c8ff, var(--color-cielo));
+}
+
+.permisos .amarillo {
+  background: linear-gradient(180deg, #fff1c3, var(--color-amarillo-mantequilla));
+}
+
+.permisos strong,
+.permisos span {
+  display: block;
+}
+
+@media (max-width: 900px) {
+  .encabezado {
+    flex-direction: column;
+    align-items: start;
+  }
+
+  .permisos {
+    grid-template-columns: 1fr;
+  }
+}
+
+.formulario-modal {
+  display: grid;
+  gap: 1rem;
+}
+
+.rejilla-formulario {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.formulario-modal label {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.formulario-modal label span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--color-azul-oceano);
+  font-weight: 700;
+}
+
+.formulario-modal input,
+.formulario-modal select,
+.formulario-modal textarea {
+  width: 100%;
+  border: 1px solid rgba(10, 22, 128, 0.12);
+  border-radius: 18px;
+  padding: 0.95rem 1rem;
+  background: rgba(252, 253, 255, 0.98);
+}
+
+.campo-completo {
+  grid-column: 1 / -1;
+}
+
+.acciones-modal {
+  display: flex;
+  justify-content: end;
+  gap: 0.8rem;
+}
+
+.acciones-modal button {
+  border: 0;
+  border-radius: 18px;
+  padding: 0.95rem 1.15rem;
+  font: inherit;
+  font-weight: 700;
+}
+
+.acciones-modal .secundario {
+  background: var(--color-cielo);
+  color: var(--color-azul-oceano);
+}
+
+.acciones-modal .principal {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  background: linear-gradient(135deg, var(--color-naranja-pastel), var(--color-azul-oceano));
+  color: var(--color-blanco-casase);
+}
+
+@media (max-width: 700px) {
+  .rejilla-formulario {
+    grid-template-columns: 1fr;
+  }
+
+  .acciones-modal {
+    flex-direction: column;
+  }
+}

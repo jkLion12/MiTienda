@@ -1,0 +1,30 @@
+<section class="grafico">
+  <div class="encabezado">
+    <div>
+      <h3>{{ titulo }}</h3>
+      <p>{{ subtitulo }}</p>
+    </div>
+    <span class="etiqueta">
+      <app-icono nombre="tendencia" [tamano]="14" />
+      Actualizado hoy
+    </span>
+  </div>
+
+  <div class="barras">
+    <div class="lineas-guia">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    @for (dato of datos; track dato.etiqueta) {
+      <div class="columna">
+        <small>{{ dato.valor }}</small>
+        <div class="barra-fondo">
+          <div class="barra-valor" [style.height.%]="obtenerAltura(dato.valor)"></div>
+        </div>
+        <strong>{{ dato.etiqueta }}</strong>
+      </div>
+    }
+  </div>
+</section>

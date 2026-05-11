@@ -1,0 +1,126 @@
+<section class="pagina">
+  <article class="encabezado">
+    <div>
+      <span>Punto de venta</span>
+      <h1>Venta rapida con lectura QR y comprobantes</h1>
+      <p>Interfaz visual preparada para caja, lectura por codigo, boletas, facturas y venta por kilos.</p>
+    </div>
+    <button type="button" (click)="abrirEscaner()">
+      <app-icono nombre="qr" [tamano]="16" />
+      Abrir escaner QR
+    </button>
+  </article>
+
+  <div class="rejilla">
+    <article class="panel escaner">
+      <div class="cabecera-panel">
+        <h3>Escaner QR del producto</h3>
+        <span>Listo</span>
+      </div>
+
+      <div class="visor">
+        <div class="marco"></div>
+      </div>
+
+      <div class="busqueda-venta">
+        <label>
+          <span><app-icono nombre="qr" [tamano]="16" /> Codigo del producto</span>
+          <div class="campo-con-accion">
+            <input type="text" [(ngModel)]="buscador.codigo" placeholder="Ej. QR-LEC-001" />
+            <button type="button" (click)="simularEscaneo()">Escanear</button>
+          </div>
+        </label>
+
+        <label>
+          <span><app-icono nombre="productos" [tamano]="16" /> Cantidad por unidad</span>
+          <input class="campo-simple" type="number" min="1" step="1" [(ngModel)]="buscador.cantidadUnidad" />
+        </label>
+
+        <label>
+          <span><app-icono nombre="buscar" [tamano]="16" /> Buscar por nombre si falla el codigo</span>
+          <div class="campo-con-accion">
+            <input type="text" [(ngModel)]="buscador.nombre" placeholder="Ej. Leche, arroz, azucar, carne" />
+            <button type="button" (click)="buscarPorNombre()">Buscar</button>
+          </div>
+        </label>
+
+        <label>
+          <span><app-icono nombre="dinero" [tamano]="16" /> Cantidad por peso en kilos</span>
+          <input class="campo-simple" type="number" min="0.1" step="0.1" [(ngModel)]="buscador.cantidadPeso" />
+        </label>
+
+        <p class="mensaje-ayuda">{{ mensajeBusqueda() }}</p>
+
+        @if (resultadosBusqueda().length > 0) {
+          <div class="resultados">
+            @for (producto of resultadosBusqueda(); track producto.codigo) {
+              <button
+                type="button"
+                class="resultado"
+                (click)="agregarDesdeBusqueda(producto.producto, producto.tipoVenta ?? 'unidad')"
+              >
+                <div>
+                  <strong>{{ producto.producto }}</strong>
+                  <span>{{ producto.categoria }} · {{ producto.precio }} · {{ producto.unidadMedida ?? 'und' }}</span>
+                </div>
+                <app-icono nombre="agregar" [tamano]="16" />
+              </button>
+            }
+          </div>
+        }
+      </div>
+
+      <div class="etiquetas">
+        <span>Escaneo repetido suma unidades</span>
+        <span>Busqueda manual disponible</span>
+        <span>Soporte para kilos</span>
+      </div>
+    </article>
+
+    <article class="panel carrito">
+      <div class="cabecera-panel">
+        <h3>Resumen de compra</h3>
+        <span>{{ carrito().length }} items</span>
+      </div>
+
+      <div class="lista">
+        @for (item of carrito(); track item.codigo) {
+          <div class="item">
+            <div class="detalle-item">
+              <strong>{{ item.nombre }}</strong>
+              <span>{{ item.categoria }} · {{ item.tipoVenta === 'peso' ? 'Venta por kilos' : 'Venta por unidades' }}</span>
+            </div>
+
+            <div class="controles-item">
+              <label>
+                <small>{{ item.unidadMedida === 'kg' ? 'Kilos' : 'Cantidad' }}</small>
+                <input
+                  type="number"
+                  [min]="item.tipoVenta === 'peso' ? 0.1 : 1"
+                  [step]="item.tipoVenta === 'peso' ? 0.1 : 1"
+                  [ngModel]="item.cantidad"
+                  (ngModelChange)="actualizarCantidad(item.codigo, $event)"
+                />
+              </label>
+              <strong>{{ item.cantidad }} {{ item.unidadMedida }} · S/ {{ (item.precio * item.cantidad).toFixed(2) }}</strong>
+              <button type="button" class="quitar-item" (click)="quitarItem(item.codigo)">Quitar</button>
+            </div>
+          </div>
+        }
+      </div>
+
+      <div class="totales">
+        <div><span>Subtotal</span><strong>S/ {{ subtotal() }}</strong></div>
+        <div><span>IGV</span><strong>S/ {{ igv() }}</strong></div>
+        <div class="gran-total"><span>Total</span><strong>S/ {{ total() }}</strong></div>
+      </div>
+
+      <div class="comprobantes">
+        <button type="button" [class.activo]="comprobante() === 'Boleta'" (click)="seleccionarComprobante('Boleta')">Boleta</button>
+        <button type="button" [class.activo]="comprobante() === 'Factura'" (click)="seleccionarComprobante('Factura')">Factura</button>
+      </div>
+
+      <button type="button" class="confirmar" (click)="finalizarVenta()">Finalizar venta</button>
+    </article>
+  </div>
+</section>

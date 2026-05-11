@@ -1,0 +1,55 @@
+.tarjeta-indicador {
+  padding: 1.3rem;
+  border-radius: 28px;
+  min-height: 180px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  color: var(--color-azul-oceano);
+  box-shadow: 0 20px 45px rgba(10, 22, 128, 0.08);
+}
+
+.tarjeta-indicador.azul {
+  background: linear-gradient(180deg, #2233a7, var(--color-azul-oceano));
+  color: var(--color-blanco-casase);
+}
+
+.tarjeta-indicador.cielo {
+  background: linear-gradient(180deg, #acc3fb, var(--color-cielo));
+}
+
+.tarjeta-indicador.amarillo {
+  background: linear-gradient(180deg, #fff2c7, var(--color-amarillo-mantequilla));
+}
+
+.tarjeta-indicador.naranja {
+  background: linear-gradient(180deg, #ffd074, var(--color-naranja-pastel));
+}
+
+.cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.icono,
+.variacion {
+  display: inline-grid;
+  place-items: center;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 0.8rem;
+  border-radius: 14px;
+  background: rgba(252, 253, 255, 0.18);
+  font-weight: 700;
+}
+
+h3 {
+  margin: 0;
+  font-size: clamp(1.7rem, 2.5vw, 2.15rem);
+}
+
+strong,
+p {
+  margin: 0;
+}

@@ -1,0 +1,91 @@
+<section class="pagina">
+  <article class="encabezado">
+    <div>
+      <span>Equipo de trabajo</span>
+      <h1>Usuarios, roles y niveles de acceso</h1>
+      <p>Maqueta preparada para administrar permisos de administradores, cajeros y personal de almacen.</p>
+    </div>
+    <button type="button" (click)="modalAbierto.set(true)">
+      <app-icono nombre="agregar" [tamano]="16" />
+      Agregar usuario
+    </button>
+  </article>
+
+  <div class="permisos">
+    <article class="azul">
+      <strong>Administrador</strong>
+      <span>Control total del sistema</span>
+    </article>
+    <article class="cielo">
+      <strong>Cajero</strong>
+      <span>Ventas, boletas y caja</span>
+    </article>
+    <article class="amarillo">
+      <strong>Almacen</strong>
+      <span>Productos y stock</span>
+    </article>
+  </div>
+
+  <app-tabla-resumen [titulo]="'Usuarios del sistema'" [columnas]="columnas" [filas]="filas()" />
+
+  <app-modal
+    [abierto]="modalAbierto()"
+    [titulo]="'Registrar usuario del sistema'"
+    [subtitulo]="'Crea un nuevo acceso para administracion, caja o almacen con una experiencia clara.'"
+    (cerrar)="modalAbierto.set(false)"
+  >
+    <form class="formulario-modal" (ngSubmit)="guardarUsuario()">
+      <div class="rejilla-formulario">
+        <label>
+          <span><app-icono nombre="usuarios" [tamano]="16" /> Nombre completo</span>
+          <input type="text" name="usuario" [(ngModel)]="formulario.usuario" placeholder="Ej. Carla Mendoza" required />
+        </label>
+        <label>
+          <span><app-icono nombre="buscar" [tamano]="16" /> Correo o usuario</span>
+          <input type="text" name="correo" [(ngModel)]="formulario.correo" placeholder="carla@mitienda.pe" required />
+        </label>
+        <label>
+          <span><app-icono nombre="reportes" [tamano]="16" /> Rol</span>
+          <select name="rol" [(ngModel)]="formulario.rol">
+            <option>Administrador</option>
+            <option>Cajero</option>
+            <option>Almacen</option>
+          </select>
+        </label>
+        <label>
+          <span><app-icono nombre="caja" [tamano]="16" /> Turno</span>
+          <select name="turno" [(ngModel)]="formulario.turno">
+            <option>Manana</option>
+            <option>Tarde</option>
+            <option>Completo</option>
+          </select>
+        </label>
+        <label>
+          <span><app-icono nombre="alerta" [tamano]="16" /> Estado</span>
+          <select name="estado" [(ngModel)]="formulario.estado">
+            <option>Activo</option>
+            <option>Invitado</option>
+            <option>Bloqueado</option>
+          </select>
+        </label>
+        <label>
+          <span><app-icono nombre="guardar" [tamano]="16" /> Contrasena temporal</span>
+          <input type="password" name="clave" [(ngModel)]="formulario.clave" placeholder="********" required />
+        </label>
+      </div>
+
+      <label class="campo-completo">
+        <span>Permisos adicionales</span>
+        <textarea name="observaciones" [(ngModel)]="formulario.observaciones" rows="4" placeholder="Observaciones sobre caja, inventario, reportes o accesos especiales."></textarea>
+      </label>
+
+      <div class="acciones-modal">
+        <button type="button" class="secundario" (click)="modalAbierto.set(false)">Cancelar</button>
+        <button type="submit" class="principal">
+          <app-icono nombre="guardar" [tamano]="16" />
+          Guardar usuario
+        </button>
+      </div>
+    </form>
+  </app-modal>
+</section>

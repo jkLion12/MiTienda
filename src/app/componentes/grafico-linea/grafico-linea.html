@@ -1,0 +1,31 @@
+<section class="grafico-linea">
+  <div class="encabezado">
+    <div>
+      <h3>{{ titulo }}</h3>
+      <p>{{ subtitulo }}</p>
+    </div>
+    <span class="etiqueta">
+      <app-icono nombre="dinero" [tamano]="14" />
+      Simulacion activa
+    </span>
+  </div>
+
+  <svg viewBox="0 0 360 180" preserveAspectRatio="none" aria-hidden="true">
+    <path class="area" [attr.d]="'M0 160 L ' + obtenerPuntos() + ' L360 160 Z'"></path>
+    <polyline class="linea" [attr.points]="obtenerPuntos()"></polyline>
+
+    @for (dato of datos; track dato.etiqueta; let i = $index) {
+      <circle class="punto" [attr.cx]="obtenerPuntoX(i)" [attr.cy]="obtenerPuntoY(dato.valor)" r="4.8"></circle>
+    }
+  </svg>
+
+  <div class="pie">
+    @for (dato of datos; track dato.etiqueta) {
+      <div class="item">
+        <span class="marca"></span>
+        <strong>{{ dato.etiqueta }}</strong>
+        <small>{{ dato.valor }}</small>
+      </div>
+    }
+  </div>
+</section>

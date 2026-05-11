@@ -1,0 +1,15 @@
+<section class="resumen-estado">
+  <div class="cabecera">
+    <h3>{{ titulo }}</h3>
+    <button type="button">Optimizar</button>
+  </div>
+
+  <div class="rejilla">
+    @for (estado of estados; track estado.etiqueta) {
+      <article class="estado">
+        <strong>{{ estado.valor }}</strong>
+        <span>{{ estado.etiqueta }}</span>
+      </article>
+    }
+  </div>
+</section>

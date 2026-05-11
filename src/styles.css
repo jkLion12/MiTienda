@@ -1,1 +1,53 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --color-azul-oceano: #0a1680;
+  --color-cielo: #93b2f8;
+  --color-amarillo-mantequilla: #fbedb0;
+  --color-naranja-pastel: #f1b94c;
+  --color-blanco-casase: #fcfdff;
+  --texto-principal: #16215e;
+  --texto-secundario: #5d6797;
+  --sombra-principal: 0 24px 60px rgba(10, 22, 128, 0.1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Segoe UI Variable Text', 'Trebuchet MS', 'Segoe UI', sans-serif;
+  color: var(--texto-principal);
+  background: #f6f9ff;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: 'Segoe UI Variable Display', 'Bahnschrift', 'Arial Narrow', sans-serif;
+  letter-spacing: -0.03em;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+}

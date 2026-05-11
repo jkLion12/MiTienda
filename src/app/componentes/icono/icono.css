@@ -1,0 +1,11 @@
+.icono-svg {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+}
+
+.icono-svg svg {
+  width: 100%;
+  height: 100%;
+}

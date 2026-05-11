@@ -1,0 +1,8 @@
+<section class="contenedor-notificaciones">
+  @for (notificacion of tienda.notificaciones(); track notificacion.id) {
+    <article class="notificacion">
+      <app-icono nombre="guardar" [tamano]="16" />
+      <p>{{ notificacion.texto }}</p>
+    </article>
+  }
+</section>

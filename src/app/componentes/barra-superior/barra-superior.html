@@ -1,0 +1,24 @@
+<header class="barra-superior">
+  <button class="boton-menu" type="button" (click)="alternarMenu.emit()">
+    <app-icono nombre="menu" [tamano]="20" />
+  </button>
+
+  <div class="buscador">
+    <app-icono nombre="buscar" [tamano]="18" />
+    <input type="text" placeholder="Buscar productos, ventas o clientes" />
+  </div>
+
+  <div class="acciones">
+    <button type="button" (click)="corteCaja()">
+      <app-icono nombre="caja" [tamano]="16" />
+      Corte de caja
+    </button>
+    <button type="button" class="destacado" (click)="nuevaVenta()">
+      <app-icono nombre="agregar" [tamano]="16" />
+      Nueva venta
+    </button>
+    <div class="perfil">
+      <strong>JT</strong>
+    </div>
+  </div>
+</header>

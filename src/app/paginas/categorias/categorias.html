@@ -1,0 +1,69 @@
+<section class="pagina">
+  <article class="encabezado">
+    <div>
+      <span>Organizacion comercial</span>
+      <h1>Categorias visuales del minimarket</h1>
+      <p>Aqui se concentra la estructura comercial para facilitar busqueda, reposicion y analisis de rotacion.</p>
+    </div>
+    <button type="button" (click)="modalAbierto.set(true)">
+      <app-icono nombre="agregar" [tamano]="16" />
+      Agregar categoria
+    </button>
+  </article>
+
+  <div class="rejilla">
+    @for (categoria of categorias(); track categoria.nombre) {
+      <article class="categoria" [class]="categoria.color">
+        <span class="chip">{{ categoria.destacada ? 'Destacada' : 'Categoria' }}</span>
+        <h3>{{ categoria.nombre }}</h3>
+        <p>{{ categoria.items }}</p>
+        <small>{{ categoria.descripcion }}</small>
+        <button type="button" (click)="alternarDestacado(categoria.nombre)">
+          {{ categoria.destacada ? 'Quitar destaque' : 'Destacar categoria' }}
+        </button>
+      </article>
+    }
+  </div>
+
+  <app-modal
+    [abierto]="modalAbierto()"
+    [titulo]="'Registrar categoria'"
+    [subtitulo]="'Crea nuevas lineas comerciales para ordenar el catalogo del minimarket.'"
+    (cerrar)="modalAbierto.set(false)"
+  >
+    <form class="formulario-modal" (ngSubmit)="guardarCategoria()">
+      <div class="rejilla-formulario">
+        <label>
+          <span><app-icono nombre="categorias" [tamano]="16" /> Nombre de la categoria</span>
+          <input type="text" name="nombre" [(ngModel)]="formulario.nombre" placeholder="Ej. Congelados" required />
+        </label>
+        <label>
+          <span><app-icono nombre="productos" [tamano]="16" /> Cantidad estimada</span>
+          <input type="number" name="items" [(ngModel)]="formulario.items" placeholder="0" required />
+        </label>
+        <label>
+          <span><app-icono nombre="dashboard" [tamano]="16" /> Color visual</span>
+          <select name="color" [(ngModel)]="formulario.color">
+            <option value="azul">Azul</option>
+            <option value="cielo">Cielo</option>
+            <option value="amarillo">Amarillo</option>
+            <option value="naranja">Naranja</option>
+          </select>
+        </label>
+      </div>
+
+      <label class="campo-completo">
+        <span>Descripcion</span>
+        <textarea name="descripcion" [(ngModel)]="formulario.descripcion" rows="4" placeholder="Describe el enfoque comercial de la categoria."></textarea>
+      </label>
+
+      <div class="acciones-modal">
+        <button type="button" class="secundario" (click)="modalAbierto.set(false)">Cancelar</button>
+        <button type="submit" class="principal">
+          <app-icono nombre="guardar" [tamano]="16" />
+          Guardar categoria
+        </button>
+      </div>
+    </form>
+  </app-modal>
+</section>

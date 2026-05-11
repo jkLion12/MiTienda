@@ -1,0 +1,54 @@
+.tarjeta-actividad {
+  padding: 1.4rem;
+  border-radius: 30px;
+  background: linear-gradient(180deg, rgba(147, 178, 248, 0.2), rgba(252, 253, 255, 0.95));
+  border: 1px solid rgba(10, 22, 128, 0.08);
+  box-shadow: 0 22px 50px rgba(10, 22, 128, 0.08);
+}
+
+.cabecera {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.cabecera h3 {
+  margin: 0;
+}
+
+.cabecera span {
+  padding: 0.45rem 0.8rem;
+  border-radius: 999px;
+  background: var(--color-azul-oceano);
+  color: var(--color-blanco-casase);
+  font-size: 0.85rem;
+}
+
+.lista {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.item {
+  display: flex;
+  gap: 0.8rem;
+  align-items: start;
+  padding: 1rem;
+  border-radius: 20px;
+  background: rgba(252, 253, 255, 0.84);
+}
+
+.punto {
+  width: 12px;
+  height: 12px;
+  margin-top: 0.35rem;
+  border-radius: 999px;
+  background: var(--color-naranja-pastel);
+  box-shadow: 0 0 0 6px rgba(251, 185, 76, 0.2);
+}
+
+.item p {
+  margin: 0;
+}

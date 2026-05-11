@@ -1,0 +1,34 @@
+<section class="pagina">
+  <article class="encabezado">
+    <div>
+      <span>Rendimiento economico</span>
+      <h1>Analitica de ingresos y ganancias</h1>
+      <p>Vista para comparar desempeno diario, mensual y anual con enfoque ejecutivo.</p>
+    </div>
+
+    <div class="resumen">
+      <strong>S/ 148,920</strong>
+      <span>Ingreso acumulado anual</span>
+    </div>
+  </article>
+
+  <div class="periodos">
+    <article>
+      <strong>S/ 4,860</strong>
+      <span>Hoy</span>
+    </article>
+    <article>
+      <strong>S/ 28,470</strong>
+      <span>Mes actual</span>
+    </article>
+    <article>
+      <strong>S/ 148,920</strong>
+      <span>Ano actual</span>
+    </article>
+  </div>
+
+  <div class="graficos">
+    <app-grafico-barras [titulo]="'Ingreso diario'" [subtitulo]="'Ultimos 7 dias'" [datos]="diario" />
+    <app-grafico-linea [titulo]="'Ganancia mensual'" [subtitulo]="'Primer semestre'" [datos]="mensual" />
+  </div>
+</section>

@@ -1,0 +1,111 @@
+.barra-lateral {
+  width: 310px;
+  min-height: 100vh;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  background: linear-gradient(180deg, var(--color-azul-oceano) 0%, #12348f 100%);
+  color: var(--color-blanco-casase);
+  position: sticky;
+  top: 0;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.logo {
+  width: 56px;
+  height: 56px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--color-amarillo-mantequilla), var(--color-naranja-pastel));
+  color: var(--color-azul-oceano);
+  font-weight: 800;
+  font-size: 1.1rem;
+}
+
+.marca strong,
+.contenido strong {
+  display: block;
+}
+
+.marca span,
+.contenido small {
+  color: rgba(252, 253, 255, 0.74);
+}
+
+.navegacion {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.enlace-menu {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  text-decoration: none;
+  color: inherit;
+  padding: 0.95rem 1rem;
+  border-radius: 22px;
+  background: rgba(252, 253, 255, 0.08);
+  border: 1px solid rgba(252, 253, 255, 0.08);
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.enlace-menu:hover,
+.enlace-menu.activo {
+  transform: translateX(4px);
+  background: rgba(252, 253, 255, 0.16);
+  border-color: rgba(252, 253, 255, 0.24);
+}
+
+.icono {
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: rgba(252, 253, 255, 0.12);
+  font-weight: 700;
+}
+
+.panel-promocional {
+  margin-top: auto;
+  padding: 1.25rem;
+  border-radius: 28px;
+  background: linear-gradient(180deg, rgba(251, 185, 76, 0.95), rgba(251, 235, 176, 0.95));
+  color: var(--color-azul-oceano);
+  box-shadow: 0 24px 50px rgba(6, 26, 128, 0.28);
+}
+
+.panel-promocional button {
+  width: 100%;
+  border: 0;
+  margin-top: 1rem;
+  padding: 0.95rem 1rem;
+  border-radius: 16px;
+  background: var(--color-azul-oceano);
+  color: var(--color-blanco-casase);
+  font: inherit;
+  font-weight: 700;
+}
+
+@media (max-width: 1080px) {
+  .barra-lateral {
+    position: fixed;
+    left: 0;
+    transform: translateX(-100%);
+    z-index: 30;
+    width: min(88vw, 320px);
+    transition: transform 0.25s ease;
+  }
+
+  .barra-lateral.abierto {
+    transform: translateX(0);
+  }
+}

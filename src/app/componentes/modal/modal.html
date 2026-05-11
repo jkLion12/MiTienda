@@ -1,0 +1,20 @@
+@if (abierto) {
+  <div class="fondo" (click)="cerrar.emit()"></div>
+
+  <section class="modal" role="dialog" aria-modal="true" [attr.aria-label]="titulo">
+    <header class="cabecera">
+      <div>
+        <h2>{{ titulo }}</h2>
+        <p>{{ subtitulo }}</p>
+      </div>
+
+      <button type="button" class="boton-cerrar" (click)="cerrar.emit()" aria-label="Cerrar modal">
+        <app-icono nombre="cerrar" [tamano]="18" />
+      </button>
+    </header>
+
+    <div class="contenido">
+      <ng-content />
+    </div>
+  </section>
+}

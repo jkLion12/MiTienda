@@ -1,0 +1,53 @@
+<section class="pagina">
+  <article class="hero-dashboard">
+    <div>
+      <span class="etiqueta">Resumen ejecutivo</span>
+      <h1>Controla tu tienda desde un panel claro, agil y competitivo.</h1>
+      <p>
+        Esta maqueta visual contempla ventas, ingresos, inventario, QR, boletas y gestion operativa para minimarkets modernos.
+      </p>
+    </div>
+
+    <div class="acciones-hero">
+      <button type="button" class="primario" (click)="abrirCaja()">
+        <app-icono nombre="caja" [tamano]="16" />
+        Abrir caja
+      </button>
+      <button type="button" (click)="exportar()">
+        <app-icono nombre="descarga" [tamano]="16" />
+        Exportar reporte
+      </button>
+    </div>
+  </article>
+
+  <div class="rejilla-indicadores">
+    @for (indicador of indicadores; track indicador.titulo) {
+      <app-tarjeta-indicador [indicador]="indicador" />
+    }
+  </div>
+
+  <div class="dos-columnas">
+    <app-grafico-barras
+      [titulo]="'Ventas de la semana'"
+      [subtitulo]="'Movimiento de caja por dia'"
+      [datos]="ventasSemanales"
+    />
+
+    <app-grafico-linea
+      [titulo]="'Ingresos por mes'"
+      [subtitulo]="'Comparativo de utilidad acumulada'"
+      [datos]="ingresosMensuales"
+    />
+  </div>
+
+  <div class="dos-columnas">
+    <app-tarjeta-actividad [titulo]="'Actividad reciente'" [actividades]="actividades()" />
+    <app-resumen-estado [titulo]="'Estado operativo'" [estados]="estados" />
+  </div>
+
+  <app-tabla-resumen
+    [titulo]="'Productos mas observados'"
+    [columnas]="columnasProductos"
+    [filas]="productos()"
+  />
+</section>

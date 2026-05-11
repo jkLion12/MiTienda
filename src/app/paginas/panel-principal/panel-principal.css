@@ -1,0 +1,31 @@
+.panel-principal {
+  min-height: 100vh;
+  display: flex;
+  background:
+    radial-gradient(circle at top right, rgba(147, 178, 248, 0.28), transparent 28%),
+    radial-gradient(circle at bottom left, rgba(251, 185, 76, 0.16), transparent 24%),
+    linear-gradient(180deg, #eef5ff 0%, #f8fbff 100%);
+}
+
+.contenido-principal {
+  flex: 1;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.capa {
+  display: none;
+}
+
+@media (max-width: 1080px) {
+  .capa {
+    display: block;
+    position: fixed;
+    inset: 0;
+    border: 0;
+    background: rgba(10, 22, 128, 0.32);
+    z-index: 20;
+  }
+}

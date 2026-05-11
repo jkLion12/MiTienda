@@ -1,0 +1,87 @@
+<section class="pagina">
+  <article class="encabezado">
+    <div>
+      <span>Red de abastecimiento</span>
+      <h1>Proveedores y tiempos de entrega</h1>
+      <p>Panel visual para relacion comercial, control de abastecimiento y proveedores estrategicos.</p>
+    </div>
+    <button type="button" (click)="modalAbierto.set(true)">
+      <app-icono nombre="agregar" [tamano]="16" />
+      Agregar proveedor
+    </button>
+  </article>
+
+  <div class="destacados">
+    <article>
+      <strong>26</strong>
+      <span>Proveedores activos</span>
+    </article>
+    <article>
+      <strong>08</strong>
+      <span>Con prioridad alta</span>
+    </article>
+    <article>
+      <strong>24h</strong>
+      <span>Promedio de entrega</span>
+    </article>
+  </div>
+
+  <app-tabla-resumen [titulo]="'Directorio principal'" [columnas]="columnas" [filas]="filas()" />
+
+  <app-modal
+    [abierto]="modalAbierto()"
+    [titulo]="'Registrar proveedor'"
+    [subtitulo]="'Configura un nuevo socio comercial para compras, tiempos de entrega y contacto.'"
+    (cerrar)="modalAbierto.set(false)"
+  >
+    <form class="formulario-modal" (ngSubmit)="guardarProveedor()">
+      <div class="rejilla-formulario">
+        <label>
+          <span><app-icono nombre="proveedores" [tamano]="16" /> Nombre comercial</span>
+          <input type="text" name="proveedor" [(ngModel)]="formulario.proveedor" placeholder="Distribuidora Andina SAC" required />
+        </label>
+        <label>
+          <span><app-icono nombre="categorias" [tamano]="16" /> Rubro</span>
+          <input type="text" name="rubro" [(ngModel)]="formulario.rubro" placeholder="Bebidas, lacteos, abarrotes" required />
+        </label>
+        <label>
+          <span><app-icono nombre="usuarios" [tamano]="16" /> Contacto</span>
+          <input type="text" name="contacto" [(ngModel)]="formulario.contacto" placeholder="Nombre del responsable" required />
+        </label>
+        <label>
+          <span><app-icono nombre="dinero" [tamano]="16" /> Telefono</span>
+          <input type="text" name="telefono" [(ngModel)]="formulario.telefono" placeholder="987 123 456" required />
+        </label>
+        <label>
+          <span><app-icono nombre="tendencia" [tamano]="16" /> Tiempo de entrega</span>
+          <select name="entrega" [(ngModel)]="formulario.entrega">
+            <option>24 horas</option>
+            <option>48 horas</option>
+            <option>72 horas</option>
+          </select>
+        </label>
+        <label>
+          <span><app-icono nombre="alerta" [tamano]="16" /> Estado</span>
+          <select name="estado" [(ngModel)]="formulario.estado">
+            <option>Activo</option>
+            <option>Prioritario</option>
+            <option>En evaluacion</option>
+          </select>
+        </label>
+      </div>
+
+      <label class="campo-completo">
+        <span>Notas de abastecimiento</span>
+        <textarea name="notas" [(ngModel)]="formulario.notas" rows="4" placeholder="Condiciones de compra, frecuencia y observaciones."></textarea>
+      </label>
+
+      <div class="acciones-modal">
+        <button type="button" class="secundario" (click)="modalAbierto.set(false)">Cancelar</button>
+        <button type="submit" class="principal">
+          <app-icono nombre="guardar" [tamano]="16" />
+          Guardar proveedor
+        </button>
+      </div>
+    </form>
+  </app-modal>
+</section>

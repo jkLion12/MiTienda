@@ -1,0 +1,33 @@
+<section class="tabla-resumen">
+  <div class="cabecera">
+    <h3>{{ titulo }}</h3>
+    <button type="button" (click)="alternarDetalle()">
+      {{ detalleVisible() ? 'Ocultar detalle' : 'Ver detalle' }}
+    </button>
+  </div>
+
+  @if (detalleVisible()) {
+    <p class="mensaje-detalle">Vista detallada activa con {{ filas.length }} registros simulados.</p>
+  }
+
+  <div class="tabla-contenedor">
+    <table>
+      <thead>
+        <tr>
+          @for (columna of columnas; track columna) {
+            <th>{{ columna }}</th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @for (fila of filas; track $index) {
+          <tr>
+            @for (columna of columnas; track columna) {
+              <td>{{ $any(fila)[columna.toLowerCase()] }}</td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>

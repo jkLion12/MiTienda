@@ -1,0 +1,14 @@
+<div class="panel-principal">
+  <app-barra-lateral [menus]="menus" [abierto]="menuAbierto()" />
+
+  @if (menuAbierto()) {
+    <button class="capa" type="button" (click)="alternarMenu()"></button>
+  }
+
+  <main class="contenido-principal">
+    <app-barra-superior (alternarMenu)="alternarMenu()" />
+    <router-outlet />
+  </main>
+</div>
+
+<app-notificaciones-flotantes />

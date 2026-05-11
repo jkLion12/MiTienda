@@ -1,0 +1,32 @@
+<aside class="barra-lateral" [class.abierto]="abierto">
+  <div class="marca">
+    <div class="logo">MT</div>
+    <div>
+      <strong>MiTienda Pro</strong>
+      <span>Minimarket inteligente</span>
+    </div>
+  </div>
+
+  <nav class="navegacion">
+    @for (menu of menus; track menu.ruta) {
+      <a
+        class="enlace-menu"
+        [routerLink]="menu.ruta"
+        routerLinkActive="activo"
+      >
+        <span class="icono">
+          <app-icono [nombre]="menu.icono" [tamano]="20" />
+        </span>
+        <span class="contenido">
+          <strong>{{ menu.etiqueta }}</strong>
+          <small>{{ menu.descripcion }}</small>
+        </span>
+      </a>
+    }
+  </nav>
+
+  <section class="panel-promocional">
+    <p>Modo rapido para caja, stock y comprobantes.</p>
+    <button type="button" (click)="sincronizar()">Sincronizar inventario</button>
+  </section>
+</aside>
